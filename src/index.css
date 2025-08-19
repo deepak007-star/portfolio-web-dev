@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 10%;
+    --foreground: 213 27% 97%;
+    --card: 0 0% 18%;
+    --card-foreground: 213 27% 97%;
+    --popover: 0 0% 18%;
+    --popover-foreground: 213 27% 97%;
+    --primary: 262 83% 65%;
+    --primary-foreground: 213 27% 97%;
+    --secondary: 0 0% 25%;
+    --secondary-foreground: 213 27% 97%;
+    --muted: 0 0% 25%;
+    --muted-foreground: 215 16% 62%;
+    --accent: 262 83% 65%;
+    --accent-foreground: 213 27% 97%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 213 27% 97%;
+    --border: 217 19% 25%;
+    --input: 217 19% 25%;
+    --ring: 262 83% 65%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-matte-black text-matte-white;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-matte-white;
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation: fade-in 0.5s ease-out;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+}

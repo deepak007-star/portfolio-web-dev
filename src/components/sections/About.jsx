@@ -1,15 +1,48 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { Card, CardContent } from '../ui/card';
 import { Button } from '../ui/button';
 import { Award, Users, Briefcase, TrendingUp } from 'lucide-react';
+import Tilt3D from '../ui/tilt3d';
+
+// Animated Counter Component
+const AnimatedCounter = ({ value, suffix = '', duration = 2000 }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const numericValue = parseInt(value.toString().replace(/[^0-9]/g, ''));
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    const startTime = Date.now();
+    const animate = () => {
+      const elapsed = Date.now() - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.floor(easeOut * numericValue));
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [isInView, numericValue, duration]);
+
+  return (
+    <span ref={ref}>
+      {count}{suffix}
+    </span>
+  );
+};
 
 const About = () => {
   const stats = [
-    { icon: Award, value: '4+', label: 'Years Experience' },
-    { icon: Users, value: '150+', label: 'Happy Clients' },
-    { icon: Briefcase, value: '12+', label: 'Industries Served' },
-    { icon: TrendingUp, value: '200%', label: 'Average ROI' },
+    { icon: Award, value: 4, suffix: '+', label: 'Years of Excellence', color: 'from-primary to-primary-400' },
+    { icon: Briefcase, value: 50, suffix: '+', label: 'Projects Delivered', color: 'from-primary-400 to-primary-300' },
+    { icon: Users, value: 20, suffix: '+', label: 'Happy Clients', color: 'from-primary-300 to-primary' },
+    { icon: TrendingUp, value: 100, suffix: '%', label: 'On-Time Delivery', color: 'from-primary to-primary-600' },
   ];
 
   return (
@@ -22,86 +55,67 @@ const About = () => {
           viewport={{ once: true }}
           className="max-w-6xl mx-auto"
         >
-          {/* Section Header */}
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-matte-white mb-4">About Growthsmith</h2>
+          {/* Section Header with 3D effect */}
+          <motion.div
+            className="text-center mb-12"
+            initial={{ opacity: 0, y: 40, rotateX: -10 }}
+            whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            style={{ perspective: '1000px' }}
+          >
+            <motion.h2
+              className="text-4xl font-bold text-matte-white mb-4"
+              whileHover={{ scale: 1.02 }}
+            >
+              About{' '}
+              <span className="bg-gradient-to-r from-primary to-primary-400 bg-clip-text text-transparent">
+                GrowthSmith
+              </span>
+            </motion.h2>
             <p className="text-lg text-matte-text-secondary max-w-2xl mx-auto">
-              We engineer growth with tools, systems, and strategies that turn clicks into customers.
+              A trusted web development partner helping Indian businesses grow online with professional, results-driven solutions.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            {/* Image/Avatar Placeholder */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+          {/* Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto space-y-6 mb-16"
+          >
+            <motion.p
+              className="text-matte-text-secondary text-lg leading-relaxed"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
-              className="relative"
             >
-              <div className="relative overflow-hidden rounded-2xl group">
-                <img
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=600&fit=crop"
-                  alt="GrowthX Digital Team"
-                  className="w-full h-auto transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-midnight/80 via-midnight/40 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <div className="bg-white/90 backdrop-blur-sm rounded-xl p-3">
-                    <p className="text-midnight font-semibold text-sm">Data-Driven Growth</p>
-                    <p className="text-midnight/70 text-xs">Automation in Action</p>
-                  </div>
-                </div>
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/10 rounded-full blur-2xl" />
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/10 rounded-full blur-2xl" />
-            </motion.div>
+              At GrowthSmith, we help Indian businesses grow online with professional websites, custom CRM systems, and e-commerce solutions. From medical practices to retail stores, we deliver results-driven digital solutions aligned with your business goals.
+            </motion.p>
 
-            {/* Content */}
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
               viewport={{ once: true }}
-              className="space-y-6"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+              className="text-center"
             >
-              <h3 className="text-2xl font-semibold text-matte-white mb-2">
-                We Don't Just Market — We Engineer Growth
-              </h3>
-              <div className="flex flex-col gap-2 mb-6">
-                <div className="inline-flex items-center gap-2 bg-primary/10 px-3 py-1 rounded-full w-fit">
-                  <span className="text-primary font-semibold">📈</span>
-                  <span className="text-sm font-semibold text-matte-white">Boosted client revenue by 320% in under 8 months</span>
-                </div>
-                <div className="inline-flex items-center gap-2 bg-midnight/10 px-3 py-1 rounded-full w-fit">
-                  <span className="text-midnight font-semibold">🎯</span>
-                  <span className="text-sm font-semibold text-matte-white">12+ industries served, 95% client retention rate</span>
-                </div>
-              </div>
-              <div className="space-y-4 text-matte-text-secondary">
-                <p>
-                  Growthsmith specializes in creating tools, systems, and strategies that don't just 
-                  make your business look good online — they make your business grow.
-                </p>
-                <p>
-                  From smart websites that convert visitors into customers, to automation tools that save 
-                  you time, to marketing funnels that drive consistent revenue — we design the entire 
-                  growth engine for you.
-                </p>
-                <p>
-                  We believe in data-driven decisions, automation over repetition, and strategy over 
-                  guesswork. Our approach combines cutting-edge technology with ROI-focused strategies to 
-                  deliver measurable results that impact your bottom line.
-                </p>
-              </div>
-              <Button size="lg" onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}>
+              <Button
+                size="lg"
+                onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+                className="shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-shadow"
+              >
                 Start Your Project
               </Button>
             </motion.div>
-          </div>
+          </motion.div>
 
-          {/* Stats */}
+          {/* Stats with 3D Tilt and Counter Animation */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -112,22 +126,47 @@ const About = () => {
             {stats.map((stat, index) => (
               <motion.div
                 key={index}
-                whileHover={{ y: -5 }}
-                transition={{ type: "spring", stiffness: 300 }}
+                initial={{ opacity: 0, y: 30, rotateX: -15 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
+                viewport={{ once: true }}
               >
-                <Card className="text-center p-6 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300 bg-matte-charcoal border-primary/20">
-                  <CardContent className="p-0 space-y-2">
-                    <stat.icon className="w-8 h-8 text-primary mx-auto" />
-                    <div className="text-3xl font-bold text-matte-white">{stat.value}</div>
-                    <div className="text-sm text-matte-text-muted">{stat.label}</div>
-                  </CardContent>
-                </Card>
+                <Tilt3D maxTilt={15} scale={1.05} glareMaxOpacity={0.15}>
+                  <Card className="text-center p-6 hover:shadow-xl hover:shadow-primary/20 transition-all duration-300 bg-matte-charcoal border-primary/20 relative overflow-hidden group">
+                    {/* Animated background glow */}
+                    <motion.div
+                      className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-10 transition-opacity duration-500`}
+                    />
+
+                    {/* Animated border */}
+                    <motion.div
+                      className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary to-transparent"
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      transition={{ duration: 0.8, delay: 0.6 + index * 0.1 }}
+                      viewport={{ once: true }}
+                    />
+
+                    <CardContent className="p-0 space-y-2 relative z-10">
+                      <motion.div
+                        whileHover={{ scale: 1.2, rotate: 360 }}
+                        transition={{ type: 'spring', stiffness: 300 }}
+                      >
+                        <stat.icon className="w-8 h-8 text-primary mx-auto" />
+                      </motion.div>
+                      <div className={`text-3xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent`}>
+                        <AnimatedCounter value={stat.value} suffix={stat.suffix} />
+                      </div>
+                      <div className="text-sm text-matte-text-muted">{stat.label}</div>
+                    </CardContent>
+                  </Card>
+                </Tilt3D>
               </motion.div>
             ))}
           </motion.div>
         </motion.div>
-        
-        {/* Section Divider */}
+
+        {/* Section Divider with animation */}
         <motion.div
           initial={{ opacity: 0, scaleX: 0 }}
           whileInView={{ opacity: 1, scaleX: 1 }}

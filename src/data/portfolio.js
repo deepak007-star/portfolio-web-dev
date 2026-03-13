@@ -1,62 +1,68 @@
 export const portfolioData = [
   {
     id: 1,
-    title: "LeadBoost CRM",
-    description: "Built a custom lead management tool integrated with GMB and WhatsApp",
+    title: "Taggify Audit Platform",
+    description: "Complete audit management platform that streamlined compliance processes and reduced audit preparation time for multiple companies.",
     image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=600&h=400&fit=crop",
-    tags: ["React", "Node.js", "MongoDB", "Twilio API"],
-    results: "200% faster lead response time, 35% more conversions",
-    link: "#",
-    category: "automation"
+    tags: ["Custom Platform", "Process Automation", "Compliance", "Dashboard"],
+    results: "60% reduction in audit preparation time",
+    link: "https://taggifyaudit.com/",
+    github: null,
+    category: "fullstack"
   },
   {
     id: 2,
-    title: "AutoServe Garage",
-    description: "Website + booking system + automated service reminders",
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=600&h=400&fit=crop",
-    tags: ["Next.js", "Tailwind", "Firebase", "Cron Jobs"],
-    results: "Reduced missed appointments by 50%, doubled repeat customers",
-    link: "#",
-    category: "web"
+    title: "Dr. Amita Shukla - Medical Practice",
+    description: "Professional medical website that enhanced online presence and helped the practice connect with more patients through improved visibility.",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600&h=400&fit=crop",
+    tags: ["Professional Website", "Healthcare", "Patient Engagement", "SEO"],
+    results: "Increased patient inquiries and online bookings",
+    link: "https://dramitashukla.com/",
+    github: null,
+    category: "frontend"
   },
   {
     id: 3,
-    title: "FitFuel E-commerce",
-    description: "E-commerce site with AI product recommendations & automated email flows",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-    tags: ["Shopify", "Klaviyo", "AI API"],
-    results: "28% higher average order value, 2.5x monthly revenue",
+    title: "BookMyVenue CRM",
+    description: "Custom venue management CRM that automated booking processes and improved customer follow-up, resulting in higher conversion rates.",
+    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&h=400&fit=crop",
+    tags: ["Custom CRM", "Booking System", "Automation", "Sales Pipeline"],
+    results: "Automated booking management and improved conversions",
     link: "#",
-    category: "web"
+    github: null,
+    category: "fullstack"
   },
   {
     id: 4,
-    title: "UrbanSpace Interiors",
-    description: "Portfolio website + lead capture funnel + GMB optimization",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
-    tags: ["WordPress", "Elementor", "Google API"],
-    results: "Ranked in Top 3 local searches, 40% more project inquiries",
-    link: "#",
-    category: "gmb"
+    title: "The Tivoli Hotels & Resorts",
+    description: "Luxury hotel chain website showcasing Delhi NCR's premier wedding and event destinations with elegant design and seamless booking experience.",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop",
+    tags: ["Hospitality", "Luxury Hotels", "Wedding Venues", "Booking System"],
+    results: "Enhanced online presence for 13+ premium properties",
+    link: "https://thetivolihotels.com/",
+    github: null,
+    category: "web"
   },
   {
     id: 5,
-    title: "TechVault Analytics",
-    description: "Custom analytics dashboard with real-time data visualization",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
-    tags: ["Vue.js", "D3.js", "Python", "PostgreSQL"],
-    results: "90% reduction in reporting time, data-driven decisions",
-    link: "#",
-    category: "automation"
+    title: "TheBreakIn",
+    description: "Career acceleration platform helping job seekers land corporate positions through strategic methodology, resume optimization, and interview coaching.",
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&h=400&fit=crop",
+    tags: ["Career Platform", "Job Placement", "Interview Coaching", "SaaS"],
+    results: "Streamlined job placement with proven methodology",
+    link: "https://thebreakin.org/",
+    github: null,
+    category: "fullstack"
   },
   {
     id: 6,
-    title: "GreenEats Restaurant",
-    description: "GMB optimization + review management system",
-    image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop",
-    tags: ["GMB API", "Review Management", "Local SEO"],
-    results: "75% increase in calls, 5-star average rating maintained",
-    link: "#",
-    category: "gmb"
+    title: "Dhanacharya Advisors",
+    description: "Professional financial advisory website providing wealth management and investment guidance services with a clean, trustworthy design.",
+    image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop",
+    tags: ["Finance", "Advisory Services", "Wealth Management", "Professional"],
+    results: "Established credible online presence for financial services",
+    link: "https://dhanacharya-fina.vercel.app/",
+    github: null,
+    category: "frontend"
   }
 ];
